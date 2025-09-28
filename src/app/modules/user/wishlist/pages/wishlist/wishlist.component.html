@@ -1,0 +1,110 @@
+<div class="min-h-screen bg-gray-50 py-8 my-30">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    @if (isLoaded) {
+      @if (wishlistDetails.data && wishlistDetails.data.length > 0) {
+        <div class="mb-8">
+          <div
+            class="flex flex-col sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div>
+              <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-2">
+                <i class="fa fa-heart text-red-500 mr-3"></i>
+                My Wishlist
+              </h1>
+              <p class="text-gray-600">
+                {{ wishlistDetails.count }}
+                {{ wishlistDetails.count === 1 ? "item" : "items" }} in your
+                wishlist
+              </p>
+            </div>
+            <div class="mt-4 sm:mt-0">
+              <!-- <button
+                routerLink="/products"
+                class="bg-main hover:bg-main/90 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200 inline-flex items-center"
+              >
+                <i class="fa fa-shopping-bag mr-2"></i>
+                Continue Shopping
+              </button> -->
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+        >
+          @for (product of wishlistDetails.data; track product._id) {
+            <app-wishlist-details
+              [product]="product"
+              (removeFromWishlist)="removeFromWishlist($event)"
+              (addToCart)="addProductToCart($event)"
+            ></app-wishlist-details>
+          }
+        </div>
+
+        <div class="mt-12 bg-white rounded-lg shadow-md p-6">
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <button
+              class="bg-main hover:bg-main-600 text-white px-8 py-3 rounded-lg font-medium transition-colors duration-200 inline-flex items-center justify-center"
+              routerLink="/products"
+            >
+              <i class="fa fa-shopping-bag mr-2"></i>
+              Continue Shopping
+            </button>
+            <button
+              routerLink="/cart"
+              class="bg-green-500 hover:bg-green-600 text-white px-8 py-3 rounded-lg font-medium transition-colors duration-200 inline-flex items-center justify-center"
+            >
+              <i class="fa fa-shopping-cart mr-2"></i>
+              View Cart
+            </button>
+          </div>
+        </div>
+      } @else {
+        <div class="text-center py-16">
+          <div class="max-w-md mx-auto">
+            <div class="mb-8">
+              <i class="fa fa-heart-o text-gray-300 text-8xl"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">
+              Your Wishlist is Empty
+            </h2>
+            <p class="text-gray-600 mb-8">
+              you haven't added any items to your wishlist yet. Start browsing
+              and save your favorite products!
+            </p>
+            <div
+              class="space-y-4 sm:space-y-0 sm:space-x-4 sm:flex sm:justify-center"
+            >
+              <button
+                routerLink="/products"
+                class="w-full sm:w-auto bg-main hover:bg-main/90 text-white px-8 py-3 rounded-lg font-medium transition-colors duration-200 inline-flex items-center justify-center"
+              >
+                <i class="fa fa-shopping-bag mr-2"></i>
+                Start Shopping
+              </button>
+              <button
+                routerLink="/categories"
+                class="w-full sm:w-auto bg-gray-100 hover:bg-gray-200 text-gray-700 px-8 py-3 rounded-lg font-medium transition-colors duration-200 inline-flex items-center justify-center"
+              >
+                <i class="fa fa-th-large mr-2"></i>
+                Browse Categories
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    } @else {
+      <div class="text-center py-16">
+        <div
+          class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-main mb-4"
+        ></div>
+        <h2 class="text-2xl font-semibold text-gray-700">
+          Loading your wishlist...
+        </h2>
+        <p class="text-gray-500 mt-2">
+          Please wait while we fetch your saved items
+        </p>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,14 @@
+import { inject } from '@angular/core';
+import { CanActivateFn, Router } from '@angular/router';
+import { AuthService } from '../../modules/auth/services/auth.service';
+
+export const isLoggedInGuard: CanActivateFn = (route, state) => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+  if (auth.isLoggedIn()) {
+    router.navigate(['/products']);
+    return false;
+  } else {
+    return true;
+  }
+};

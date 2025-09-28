@@ -1,0 +1,23 @@
+@if (control?.errors && control?.touched) {
+  <div
+    class="bg-red-100 border border-red-400 text-red-700 rounded px-4 py-3 relative my-3"
+  >
+    <ul class="list-disc pl-5">
+      @if (control?.getError("required")) {
+        <li>Field is Required</li>
+      }
+      @if (control?.getError("minlength")) {
+        <li>Field Minimum is 3 charcters</li>
+      }
+      @if (control?.getError("maxlength")) {
+        <li>Field Maximum is 20 charcters</li>
+      }
+      @if (control?.getError("email")) {
+        <li>Please Enter Valid Email</li>
+      }
+      @if (control?.getError("pattern")) {
+        <li>Field Should Match The Pattern</li>
+      }
+    </ul>
+  </div>
+}

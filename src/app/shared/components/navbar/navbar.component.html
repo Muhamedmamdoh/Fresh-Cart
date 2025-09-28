@@ -1,0 +1,131 @@
+<nav
+  class="backdrop-blur-md shadow-lg border-b border-emerald-100 bg-light fixed top-0 left-0 right-0 z-20"
+>
+  <div
+    class="flex max-w-screen-xl flex-wrap md:flex-nowrap mx-auto justify-between items-center p-4"
+  >
+    <div class="logo">
+      <a routerLink="/">
+        <img src="./images/freshcart-logo-updated.svg" class="w-full" alt="" />
+      </a>
+    </div>
+
+    <button (click)="toggleMobile()" class="md:hidden cursor-pointer">
+      <i class="fa-solid fa-bars text-[25px]"></i>
+    </button>
+
+    <div
+      [class.hidden]="!isMobileHidden"
+      class="links my-5 md:my-auto grow md:flex w-full flex-wrap flex-col justify-between px-10 md:flex-row"
+    >
+      <ul class="flex gap-4 flex-col md:flex-row">
+        @if (navType == "users") {
+          <li>
+            <a
+              routerLink="/allorders"
+              routerLinkActive="text-main"
+              class="hover:text-main"
+            >
+              <i class="fas fa-home mr-2 text-main"></i>Home
+            </a>
+          </li>
+          <li>
+            <a
+              routerLink="/products"
+              routerLinkActive="text-main"
+              class="hover:text-main"
+            >
+              <i class="fas fa-box mr-2 text-main"></i>Products
+            </a>
+          </li>
+          <li>
+            <a
+              routerLink="/categories"
+              routerLinkActive="text-main"
+              class="hover:text-main"
+            >
+              <i class="fas fa-list mr-2 text-main"></i>Categories
+            </a>
+          </li>
+          <li>
+            <a
+              routerLink="/brands"
+              routerLinkActive="text-main"
+              class="hover:text-main"
+            >
+              <i class="fas fa-tags mr-2 text-main"></i>Brands
+            </a>
+          </li>
+        }
+      </ul>
+
+      <ul class="flex gap-4 border-t md:border-0 md:flex-row">
+        @if (navType == "auth") {
+          <li>
+            <a
+              routerLink="/login"
+              routerLinkActive="text-main"
+              class="hover:text-main"
+            >
+              <i class="fas fa-sign-in-alt mr-2"></i>Login
+            </a>
+          </li>
+          <li>
+            <a
+              routerLink="/register"
+              routerLinkActive="text-main"
+              class="hover:text-main"
+            >
+              <i class="fas fa-user-plus mr-2"></i>Register
+            </a>
+          </li>
+        } @else {
+          <li class="pe-2">
+            <a
+              routerLink="/wishlist"
+              routerLinkActive="text-main"
+              class="hover:text-main relative inline-flex items-center"
+            >
+              <i class="fa-solid fa-heart"></i>
+              Wishlist
+
+              <span
+                class="absolute -top-3 -right-4 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-white text-xs font-bold shadow"
+              >
+                {{ wishlistNumber }}
+              </span>
+            </a>
+          </li>
+
+          <li class="pe-2">
+            <a
+              routerLink="/cart"
+              routerLinkActive="text-main"
+              class="hover:text-main relative inline-flex items-center"
+            >
+              <i class="fas fa-shopping-cart mr-2 text-lg"></i>
+              Cart
+
+              <span
+                class="absolute -top-3 -right-4 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-white text-xs font-bold shadow"
+              >
+                {{ cartNumber }}
+              </span>
+            </a>
+          </li>
+
+          <li>
+            <a
+              routerLink="/logout"
+              (click)="logout()"
+              routerLinkActive="text-main"
+              class="hover:text-main"
+            >
+              <i class="fas fa-sign-out-alt mr-2"></i>Logout
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,36 @@
+@if (isLoaded) {
+  @if (cartDetais.numOfCartItems != 0) {
+    <section class="container mx-auto my-30 bg-light p-5 rounded">
+      <h2 class="font-bold text-3xl">Shop Cart:</h2>
+      <p class="text-main my-3 text-2xl">
+        Total Cart Price {{ cartDetais.data.totalCartPrice }} EGP
+      </p>
+      @for (product of cartDetais.data.products; track $index) {
+        <app-cart-details
+          (changeQunatity)="updateQuantity($event.id, $event.count)"
+          (removeItem)="removeItem($event)"
+          [products]="product"
+        ></app-cart-details>
+      }
+
+      <div class="flex justify-between pt-10">
+        <button
+          routerLink="/products"
+          class="bg-main hover:bg-main/80 cursor-pointer text-white px-3 py-2 rounded font-bold"
+        >
+          Back To Shopping
+        </button>
+        <button
+          [routerLink]="['/address', cartDetais.cartId]"
+          class="bg-main hover:bg-main/80 cursor-pointer text-white px-3 py-2 rounded font-bold"
+        >
+          CheckOut <i class="fa-solid fa-money-check-dollar"></i>
+        </button>
+      </div>
+    </section>
+  } @else {
+    <h1 class="text-center text-main my-30 text-7xl">Cart Is Empty</h1>
+  }
+} @else {
+  <h1 class="text-center text-main my-30 text-7xl">Loading.....</h1>
+}

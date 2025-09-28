@@ -1,0 +1,36 @@
+<section class="my-30">
+  <div class="grid sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-8">
+    @for (brand of brands; track $index) {
+    <div
+      class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl hover:border hover:border-main transition-all duration-300 group"
+    >
+      <a>
+        <div class="relative">
+          <img
+            [src]="brand.image"
+            [alt]="brand.name"
+            class="w-full h-48 object-contain group-hover:scale-105 transition-transform duration-500"
+          />
+          <span
+            class="absolute top-3 left-3 bg-main text-white text-xs px-3 py-1 rounded-full shadow-md"
+          >
+            Brand
+          </span>
+        </div>
+
+        <div class="p-5 flex flex-col gap-2">
+          <h1
+            class="text-lg font-semibold text-gray-800 line-clamp-1 group-hover:text-main transition-colors"
+          >
+            {{ brand.name }}
+          </h1>
+
+          <p class="text-sm text-gray-600 line-clamp-2">
+            {{ brand.slug }}
+          </p>
+        </div>
+      </a>
+    </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,38 @@
+<div class="grid grid-cols-12 gap-8 p-10 border-b-2 border-gray-100">
+  <div class="col-span-2">
+    <img [src]="products.product.imageCover" alt="" class="w-full rounded" />
+  </div>
+
+  <div class="col-span-10 flex justify-between items-center">
+    <div>
+      <h2 class="font-bold text-2xl">{{ products.product.title }}</h2>
+      <p class="font-bold text-main pt-4 pb-3">
+        Price :{{ products.price }} EGP
+      </p>
+      <button
+        (click)="onRemoveItem()"
+        class="bg-main px-4 py-2 text-white rounded font-bold text-center cursor-pointer"
+      >
+        Remove <i class="fa fa-trash-alt text-white"></i>
+      </button>
+    </div>
+
+    <div>
+      <button
+        (click)="onChangeQuantity(products.count - 1)"
+        class="bg-white hover:bg-main border border-main px-4 py-2 text-main hover:text-white rounded font-bold text-center cursor-pointer"
+      >
+        -
+      </button>
+
+      <span class="px-4 font-bold">{{ products.count }}</span>
+
+      <button
+        (click)="onChangeQuantity(products.count + 1)"
+        class="bg-white hover:bg-main border border-main px-4 py-2 text-main hover:text-white rounded font-bold text-center cursor-pointer"
+      >
+        +
+      </button>
+    </div>
+  </div>
+</div>
